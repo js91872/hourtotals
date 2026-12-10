@@ -19,4 +19,30 @@ export function payroll(minutes:number[],threshold=40,multiplier=1.5,rate=0){
 }
 export function pto(start:number,perPeriod:number,periods:number,used:number,day:number){return {earned:perPeriod*periods,balance:start+perPeriod*periods-used,days:day>0?(start+perPeriod*periods-used)/day:null};}
 
+/** Credits are capped each period. Planned leave is taken after the last credit. */
+export function cappedPto(start:number,perPeriod:number,periods:number,used:number,day:number,cap:number|null){
+ if([start,perPeriod,periods,used,day].some(v=>!Number.isFinite(v)||v<0)||!Number.isInteger(periods)||periods>520||day<=0||cap!==null&&(!Number.isFinite(cap)||cap<0))return null;
+ const available=cap===null?perPeriod*periods:Math.min(perPeriod*periods,Math.max(0,cap-start));
+ const balance=start+available-used;
+ return {earned:available,blocked:perPeriod*periods-available,balance,days:balance/day};
+}
+
+/** A date-time without an offset is interpreted in the visitor's local timezone. */
+export function localDateDuration(start:string,end:string,breakMinutes:number){
+ const a=new Date(start).getTime(),b=new Date(end).getTime();
+ if(!start||!end||!Number.isFinite(a)||!Number.isFinite(b)||!Number.isFinite(breakMinutes)||breakMinutes<0||b<a||breakMinutes>(b-a)/60000)return null;
+ return {elapsed:(b-a)/60000,net:(b-a)/60000-breakMinutes};
+}
+
+export function decimalBatch(input:string){
+ const lines=input.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
+ if(lines.length>100)return {rows:[],error:"Paste no more than 100 values at a time."};
+ const rows:{original:string;minutes:number}[]=[];
+ for(let i=0;i<lines.length;i++){
+  if(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(lines[i])||Number(lines[i])>1000)return {rows:[],error:`Line ${i+1}: use a nonnegative decimal number of hours (up to 1000).`};
+  rows.push({original:lines[i],minutes:Math.round(Number(lines[i])*60)});
+ }
+ return {rows,error:null};
+}
+
 export function accrualRate(mode:string,annual:number,frequency:number,perPeriod:number){return mode==="annual"?(Number.isFinite(annual)&&annual>=0&&Number.isFinite(frequency)&&frequency>0?annual/frequency:NaN):(Number.isFinite(perPeriod)&&perPeriod>=0?perPeriod:NaN);}
