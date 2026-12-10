@@ -102,3 +102,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 /* WorkTimeCheck clock-and-check identity. */
 .brand{gap:14px}.brandMark{width:52px;height:52px}.brandMark img{display:block;width:100%;height:100%}.brandText strong{color:#182538;font-size:28px;font-weight:800;letter-spacing:-.02em}.brandText strong span{color:#182538}.brandText strong .brandAccent{color:#0fa968}.brandText small{font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#64748b;margin-top:4px}
 @media(max-width:580px){.brand{gap:8px}.brandMark{width:38px;height:38px}.brandText strong{font-size:20px}.brandText small{display:none}}
+
+/* Preserve contrast and the green Check accent on the dark footer. */
+.footerGrid .brandText strong span{color:#f8fafc}
+.footerGrid .brandText strong .brandAccent{color:#23c782}
+.footerGrid .brandText small{color:#b7c8d9}
