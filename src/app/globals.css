@@ -98,3 +98,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .minuteChart table{width:100%}
 @media(max-width:640px){.minuteChart{padding:16px}.timeCalcFields{flex-wrap:wrap}.timeCalcFields .field{min-width:150px}}
 .directoryHelp{padding:16px 0 56px}.directoryHelp>p{max-width:760px;line-height:1.7}.directoryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}.directoryGrid article{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff}.directoryGrid h3{margin:0 0 10px}.directoryGrid p{line-height:1.65;margin:0;color:var(--muted)}.directoryGrid a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}@media(max-width:640px){.directoryGrid{grid-template-columns:1fr}}
+
+/* WorkTimeCheck clock-and-check identity. */
+.brand{gap:14px}.brandMark{width:52px;height:52px}.brandMark img{display:block;width:100%;height:100%}.brandText strong{color:#182538;font-size:28px;font-weight:800;letter-spacing:-.02em}.brandText strong span{color:#182538}.brandText strong .brandAccent{color:#0fa968}.brandText small{font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#64748b;margin-top:4px}
+@media(max-width:580px){.brand{gap:8px}.brandMark{width:38px;height:38px}.brandText strong{font-size:20px}.brandText small{display:none}}
